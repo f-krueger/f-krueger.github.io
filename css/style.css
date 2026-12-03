@@ -1,370 +1,111 @@
-/* -------------------------------------------------
-   Global reset & basic typography
-   ------------------------------------------------- */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+@font-face{font-family:"Site Sans";src:url(../fonts/SourceSans3.ttf) format("truetype");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Site Sans";src:url(../fonts/SourceSans3-Italic.ttf) format("truetype");font-weight:200 900;font-style:italic;font-display:swap}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F2;--card:#FFFFFF;--border:#E2DED5;--text:#1F2D3A;--muted:#52616F;--head:#0B1C2B;--link:#1A5E8A;--sand:#C9A66B;--navy:#0B1C2B;--width:700px}
+@media (prefers-color-scheme:dark){:root{--bg:#0F2236;--card:#18304A;--border:#34506E;--text:#E4E9EE;--muted:#AFC0D0;--head:#FFFFFF;--link:#8AB4F8}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Site Sans","Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.55;color:var(--text);background:var(--bg);overflow-wrap:break-word}
+.page-publications{--width:1040px}
+a{color:var(--link);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:.4rem;z-index:9}
+.wrap{width:100%;max-width:calc(var(--width) + 40px);margin:0 auto;padding:0 20px}
+header{background:var(--navy)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 2rem;padding-top:.8rem;padding-bottom:.8rem}
+.logo{font-size:1.35rem;font-weight:700;color:#fff;text-decoration:none}
+.nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.nav li{margin:0}
+.nav ul a{color:#C9DDEE;text-decoration:none;font-weight:600;padding:.2rem 0;border-bottom:2px solid transparent}
+.nav ul a:hover,.nav ul a[aria-current]{color:#fff;border-color:var(--sand)}
+.hero{background:linear-gradient(rgba(5,15,25,.55),rgba(5,15,25,.55)),url(../img/banner.jpg) center/cover}
+.hero .wrap{display:flex;align-items:center;gap:1.75rem;min-height:196px;padding-top:1.25rem;padding-bottom:1.25rem}
+.hero img{width:144px;height:144px;border-radius:50%;border:3px solid #fff;flex:none}
+.hero .name{font-size:2.4rem;font-weight:700;line-height:1.15;color:#fff}
+.hero .sub{font-size:1.2rem;line-height:1.4;color:#fff;margin:.4rem 0 0}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto;padding:1.5rem 0 4rem}
+h1{font-size:2.1rem;line-height:1.2;color:var(--head)}
+h2{font-size:1.5rem;line-height:1.25;color:var(--head);margin:2.75rem 0 .6rem;scroll-margin-top:1rem}
+main>.wrap>h2:first-child{margin-top:0}
+.page-index main h2:not(:first-child){margin-top:1.75rem}
+h3{font-size:1.15rem;line-height:1.3;color:var(--head);margin-bottom:.35rem}
+p{margin-bottom:.75rem}
+ul{padding-left:1.25rem}li{margin-bottom:.35rem}
+.meta{font-size:.95rem;color:var(--muted)}
+.card,.tiles article{background:var(--card);border:1px solid var(--border);border-radius:8px}
+.card{display:grid;grid-template-columns:170px 1fr;gap:1.25rem;align-items:start;padding:1.25rem;margin-bottom:1.25rem}
+.card .logo-box{background:#fff;border:1px solid #E2DED5;border-radius:6px;height:110px;padding:.6rem}
+.card img{display:block;width:100%;height:100%;object-fit:contain}
+.card p:last-child,.tiles p:last-child{margin-bottom:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.tiles article{padding:1rem 1.1rem}
+.tiles article:last-child:nth-child(odd){grid-column:1/-1}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;margin-top:2rem}
+.terms h2{margin-top:0}
+.past{font-size:.95rem;color:var(--muted);border-top:1px solid var(--border);margin-top:2.5rem}
+.past h2{font-size:1.2rem;margin-top:1.25rem}
+.toc{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+.toc li{margin:0}
+.toc a{display:block;background:var(--card);border:1px solid var(--border);border-radius:99px;padding:.15rem .75rem;font-size:.95rem;text-decoration:none}
+.pub-col h2:first-child{margin-top:1rem}
+h3.year{font-size:1.3rem;border-left:4px solid var(--sand);padding-left:.6rem;margin:1.75rem 0 .75rem}
+.pubs{list-style:none;padding:0}
+.pubs li{padding:.85rem 0;margin:0;border-bottom:1px solid var(--border)}
+.pub-title{font-weight:600;font-size:1.1rem;line-height:1.35;color:var(--head)}
+.pub-authors{margin-top:.2rem}
+.me{font-weight:700;color:var(--head)}
+.pub-venue{color:var(--muted);font-size:1rem}
+.pub-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.pub-links a{font-size:.88rem;font-weight:600;text-decoration:none;background:var(--card);border:1px solid var(--border);border-radius:5px;padding:.05rem .6rem}
+.pub-links a:hover{border-color:var(--link)}
+@media (min-width:960px){
+ .pub-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:2.5rem;align-items:start;margin-top:1rem}
+ .side{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto}
+ .side .toc{display:block;margin:0;border-left:2px solid var(--sand)}
+ .side .toc a{background:none;border:0;border-radius:0;padding:.3rem .8rem}
 }
-html {
-    font-size: 100%;               /* 16px = 1rem */
+footer{background:var(--navy);color:#AFC0D0;text-align:center;padding:1.5rem 20px;font-size:.95rem}
+footer a{color:#A9CBFA}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.25rem;margin-bottom:.5rem}
+@media (max-width:640px){
+ .wrap{padding-left:16px;padding-right:16px}.nav ul{gap:.25rem .9rem}
+ .hero .wrap{flex-direction:column;text-align:center;gap:.8rem}
+ .hero img{width:112px;height:112px}.hero .name{font-size:2rem}
+ .card,.tiles,.terms{grid-template-columns:1fr}.terms section+section{margin-top:1.75rem}
+ .card .logo-box{width:100%;max-width:260px}
 }
-body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    color: #e0e0e0;
-    background-color: #0b1c2b;    /* very dark blue */
-}
+#pub-list h2:first-child{margin-top:1rem}
+noscript p{margin-top:1rem}
 
-/* -------------------------------------------------
-   Layout helpers
-   ------------------------------------------------- */
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
+/* Compact publication list */
+#pub-list h2{font-size:1.2rem;margin:1.6rem 0 .35rem}
+#pub-list h2:first-child{margin-top:.5rem}
+#pub-list h3.year{font-size:.95rem;border-left-width:3px;padding-left:.45rem;margin:.9rem 0 .2rem}
+#pub-list .pubs li{padding:.55rem 0;font-size:.95rem;line-height:1.4}
+#pub-list .pub-title{font-size:1.1em;line-height:1.3}
+#pub-list .pub-authors{font-size:1em;margin-top:.05rem}
+#pub-list .pub-venue{font-size:1em}
+#pub-list .pub-links{display:flex;gap:.35rem;margin-top:.3rem}
+#pub-list .pub-links a{font-size:.85em;line-height:1.45;padding:.05rem .55rem;border-radius:4px}
 
-/* -------------------------------------------------
-   Header & Navigation
-   ------------------------------------------------- */
-.site-header {
-    background: #0b1c2b;
-}
+/* Footer icons */
+footer .social{gap:.6rem;margin-bottom:.8rem}
+footer .social li{margin:0}
+footer .social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #34506E;border-radius:50%;color:#E4E9EE}
+footer .social a:hover{color:#fff;border-color:#C9A66B;background:#18304A}
+footer .social svg{width:22px;height:22px}
+@media (max-width:380px){footer{padding-left:12px;padding-right:12px}footer .social{gap:.35rem}footer .social a{width:42px;height:42px}}
 
-.nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 0; 
-    margin-left: 1.5rem;
-}
-.logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #fff;
-    text-decoration: none;
-}
-.nav-list {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-    margin-right: 2rem;          /* distance from the logo */
-    display: flex;
-    gap: 1.5rem;           
-}
-.nav-list a {
-    color: #c0d6e8;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color .2s;
-}
-.nav-list a:hover,
-.nav-list a.active {
-    color: #fff;
-}
+/* Project name shown where no logo file is available */
+.card .logo-box .logo-text{display:flex;align-items:center;justify-content:center;height:100%;color:#0B1C2B;font-weight:700;font-size:1.05rem;text-align:center;overflow-wrap:anywhere}
 
-/*Mobile menu toggle*/
-.nav-toggle {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-.hamburger,
-.hamburger::before,
-.hamburger::after {
-    width: 24px;
-    height: 3px;
-    background: #c0d6e8;
-    display: block;
-    border-radius: 2px;
-    transition: all .3s;
-}
-.hamburger::before,
-.hamburger::after {
-    content: "";
-    position: relative;
-}
-.hamburger::before { top: -8px; }
-.hamburger::after  { top: 5px; } 
-
-
-/* -------------------------------------------------
-   Main content
-   ------------------------------------------------- */
-.content {
-    padding: 2rem 0;
-    background: #11273d;
-}
-.page-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.page-header h1 {
-    font-size: 2rem;
-    color: #fff;
-}
-
-/* Sections */
-.intro,
-.teaching,
-.research,
-.publications {
-    max-width: 800px;
-    margin: 0 auto;
-    color: #e0e0e0;
-}
-h2 {
-    margin-top: 1.5rem;
-    color: #c0d6e8;
-}
-ul,
-ol {
-    margin-left: 1.5rem;
-    margin-top: .5rem;
-}
-a {
-    color: #8ab4f8;
-}
-a:hover {
-    text-decoration: underline;
-}
-
-.title {
-    font-style: italic;      /* not strictly required – the font itself is italic */
-}
-
-/* Specific lists */
-.course-list li,
-.interest-list li,
-.pub-list li {
-    margin-bottom: .6rem;
-}
-
-/* BibTeX block */
-.bibtex {
-    background: #0b1c2b;
-    color: #c0d6e8;
-    padding: 1rem;
-    overflow-x: auto;
-    border-radius: 4px;
-    font-family: "Courier New", Courier, monospace;
-}
-
-/* -------------------------------------------------
-   Footer
-   ------------------------------------------------- */
-.site-footer {
-    background: #0a1622;
-    color: #a0a0a0;
-    text-align: center;
-    padding: 1rem 0;
-    font-size: .9rem;
-}
-.site-footer a {
-    color: #8ab4f8;
-}
-
-
-.social-icons {
-    display: flex;
-    gap: 1.2rem;
-    justify-content: center;      /* centre the icons */
-    margin: 2rem 0;
-  }
-
-  .social-icons a {
-    color: #c0d6e8;               /* light‑blue on dark background */
-    font-size: 2rem;
-    transition: color .25s, transform .25s;
-  }
-
-  .social-icons a:hover {
-    color: #fff;                  /* bright on hover */
-    transform: translateY(-3px);
-  }
-
-  /* Dark‑blue background example – you can keep or remove */
-  body {
-    background-color: #0b1c2b;
-  }
-
-/* -------------------------------------------------
-   2️⃣  Full‑width project panels (image left, text right)
-   ------------------------------------------------- */
-
-/* ---- container that holds all cards ---- */
-.project-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;                     /* space between cards */
-    margin-top: 1.5rem;
-}
-
-/* ---- each card – full width, dark background ---- */
-.project-card {
-    background: #11273d;          /* same dark‑blue tone as the rest of the site */
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-/* ---- make the whole card a link (remove default link style) ---- */
-.project-link {
-    display: flex;
-    flex-direction: row;
-    color: inherit;
-    text-decoration: none;
-    height: 100%;                 /* fill the card */
-}
-
-/* ---- image side ---- */
-.project-image {
-    flex: 0 0 30%;                /* 30 % of the width (adjust as you like) */
-    max-width: 80%;
-    position: relative;
-    overflow: hidden;
-    margin:auto;
-    background: white;          /* fallback colour while image loads */
-}
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;            /* keep aspect ratio, fill the box */
-    transition: transform .3s ease;
-}
-
-/* ---- text side ---- */
-.project-content {
-    flex: 1;                      /* take the remaining width */
-    padding: 1.2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    color: #e0e0e0;
-}
-.project-title {
-    margin: 0 0 0.6rem 0;
-    font-size: 1.3rem;
-    color: #c0d6e8;
-}
-.project-summary {
-    margin: 0;
-    font-size: 0.97rem;
-    line-height: 1.45;
-}
-
-/* -------------------------------------------------
-   Hero / Banner
-   ------------------------------------------------- */
-.hero-text h1 {
-    font-size: 2.5rem;
-    margin-bottom: .5rem;
-}
-.hero-text p {
-    font-size: 1.2rem;
-}
-
-/* Keep the hero as a positioning context */
-.hero {
-    position: relative;
-    overflow: hidden;
-}
-
-/* Banner image – unchanged except we keep the height */
-.hero-img {
-    width: 100%;
-    height: 300px;               /* keep the height you already use */
-    object-fit: cover;
-    filter: brightness(0.45);    /* darken so white text is readable */
-}
-
-/* -------------------------------------------------
-   Profile picture (small badge on top of the banner)
-   ------------------------------------------------- */
-.hero-profile {
-    position: absolute;
-    top: 20px;                   /* distance from the top edge of the banner */
-    left: 10%;                   /* centre horizontally */
-    width: 200px;                /* overall container width – controls size */
-    height: 200px;
-    border-radius: 50%;
-    padding: 4px;                /* creates a thin white rim */
-    z-index: 2;                  /* sit above the banner image */
-}
-
-/* The actual image fills the container */
-.profile-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-/* -------------------------------------------------
-   Text that stays in the centre of the banner
-   ------------------------------------------------- */
-.hero-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #fff;
-    text-align: center;
-    z-index: 1;                  /* behind the profile‑badge but above the banner */
-}
-
-
-
-/* ---- responsive: stack image on top for narrow screens ---- */
-@media (max-width: 768px) {
-
-    /* .nav-list {
-        z-index: 5;
-        display: flex;
-        position: absolute;
-        top: 2em;
-        right: 150px;
-        background: #0b1c2b;
-        flex-direction: column;
-        width: 200px;
-        padding: 1rem;
-        gap: .8rem;
-         transform: translateX(100%); 
-        transition: transform .3s ease-in-out;
-    }
-    .nav-list.open {
-        transform: translateX(0);
-    }
-    .nav-toggle {
-        display: block;
-    } */
-    .project-link {
-        flex-direction: column;
-    }
-    .project-image,
-    .project-image img {
-        width: 100%;
-        height: auto;               /* let the image decide its height */
-        flex-basis: auto;
-    }
-    .project-content {
-        padding: 1rem;
-    }
-
-    .hero-img {
-        height: 200px;
-    }
-
-    .hero-profile {
-        top: 15px;
-        width: 80px;
-        height: 80px;
-    }
-    .hero-text h1 { font-size: 2rem; }
-    .hero-text p  { font-size: 1rem; }
-}
+/* Course descriptions */
+.terms h3,.past h3{margin:1.25rem 0 .3rem}
+.past h3{font-size:1.05rem}
+.courses section+section{margin-top:2.25rem}
+.courses h2{margin-top:0}
+.courses{margin-top:1.75rem}
+.past em+br,.past h3+p{margin-bottom:.15rem}
+.courses h3{margin:1.35rem 0 .3rem}
